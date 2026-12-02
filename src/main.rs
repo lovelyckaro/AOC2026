@@ -1,7 +1,8 @@
 use clap::Parser;
-use std::{collections::HashMap, error::Error, fs, io};
+use std::{collections::HashMap, error::Error, fmt::Display, fs, io};
 
 mod day1;
+mod day2;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, clap::ValueEnum)]
 enum Part {
@@ -10,6 +11,16 @@ enum Part {
     #[value(name = "2")]
     Two,
 }
+
+impl Display for Part {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Part::One => write!(f, "1"),
+            Part::Two => write!(f, "2"),
+        }
+    }
+}
+
 type Day = String;
 
 #[derive(Clone, Copy, Debug, clap::ValueEnum)]
@@ -53,6 +64,8 @@ fn get_solutions() -> SolutionRegistry {
     HashMap::from([
         (("day1", Part::One), day1::part1 as Solution),
         (("day1", Part::Two), day1::part2 as Solution),
+        (("day2", Part::One), day2::part1 as Solution),
+        (("day2", Part::Two), day2::part2 as Solution),
     ])
 }
 
@@ -95,14 +108,14 @@ fn main() {
         match get_solution(&solutions, &args.day, part) {
             Some(solution) => match solution(&input) {
                 Ok(result) => {
-                    println!("Day {day:?} part {part:?} result: {result:?}");
+                    println!("Day {day} part {part} result: {result}");
                 }
                 Err(e) => {
-                    eprintln!("Error running solution for day {day:?} part {part:?}: {e:?}");
+                    eprintln!("Error running solution for day {day} part {part}: {e}");
                 }
             },
             None => {
-                eprintln!("Day {day:?} part {part:?} is unsolved.")
+                eprintln!("Day {day} part {part} is unsolved.")
             }
         }
     }

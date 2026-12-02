@@ -25,10 +25,10 @@ fn parse_input(input: &str) -> Result<Vec<u32>, SolutionError> {
 }
 
 fn count_ids(nums: &[u32]) -> Vec<(u32, usize)> {
-  nums.iter()
-    .copied()
-    .counts()
-    .into_iter()
-    .sorted_by_key(|(_, count)| *count)
-    .collect_vec()
+    nums.iter()
+        .copied()
+        .counts()
+        .into_iter()
+        .sorted_by_key(|(_, count)| *count)
+        .collect()
 }
