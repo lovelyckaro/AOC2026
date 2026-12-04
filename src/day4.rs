@@ -2,24 +2,18 @@ use crate::SolutionError;
 
 pub(crate) fn part1(input: &str) -> Result<String, SolutionError> {
     let barcodes = parse_input(input)?;
-    let shortests: Vec<usize> = barcodes
-        .iter()
-        .map(shortest)
-        .collect::<Result<_, _>>()?;
+    let shortests: Vec<usize> = barcodes.iter().map(shortest).collect::<Result<_, _>>()?;
     let total = shortests.iter().sum::<usize>();
     Ok(total.to_string())
 }
 
 pub(crate) fn part2(input: &str) -> Result<String, SolutionError> {
-    let barcode : BarCode = parse_input(input)?
-        .into_iter()
-        .flatten()
-        .collect();
+    let barcode: BarCode = parse_input(input)?.into_iter().flatten().collect();
     let shortest = shortest(&barcode)?;
     Ok(shortest.to_string())
 }
 
-type BarCode<'a> = Vec<Color>;
+type BarCode = Vec<Color>;
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,11 +27,11 @@ enum Color {
     Wildcard = 0b111111,
 }
 
-fn parse_input(input: &str) -> Result<Vec<BarCode<'_>>, SolutionError> {
+fn parse_input(input: &str) -> Result<Vec<BarCode>, SolutionError> {
     input.lines().map(parse_barcode).collect()
 }
 
-fn parse_barcode(barcode: &str) -> Result<BarCode<'_>, SolutionError> {
+fn parse_barcode(barcode: &str) -> Result<BarCode, SolutionError> {
     barcode
         .chars()
         .map(parse_barcode_char)
@@ -53,11 +47,11 @@ fn parse_barcode_char(c: char) -> Result<Color, SolutionError> {
         'g' => Ok(Color::Green),
         'b' => Ok(Color::Blue),
         'v' => Ok(Color::Violet),
-        _ => Err("Invalid color character: {c}".into()),
+        _ => Err(format!("Invalid color character: {c}").into()),
     }
 }
 
-fn shortest(barcode: &BarCode<'_>) -> Result<usize, SolutionError> {
+fn shortest(barcode: &BarCode) -> Result<usize, SolutionError> {
     for size in 1..=barcode.len() {
         if subcode_prints(barcode, size) {
             return Ok(size);
@@ -66,7 +60,7 @@ fn shortest(barcode: &BarCode<'_>) -> Result<usize, SolutionError> {
     Err("No instructions found for barcode".into())
 }
 
-fn subcode_prints(barcode: &BarCode<'_>, size: usize) -> bool {
+fn subcode_prints(barcode: &BarCode, size: usize) -> bool {
     // Each color is a byte, bitwise and between the colors of the barcode and the subcode should be non-zero for each color in the subcode
     let mut acc = vec![u8::MAX; size];
     for chunk in barcode.chunks(size) {
