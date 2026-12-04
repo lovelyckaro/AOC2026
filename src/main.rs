@@ -1,10 +1,9 @@
 use clap::Parser;
 use std::{collections::HashMap, error::Error, fmt::Display, fs, io};
 
-mod day1;
-mod day2;
-mod day3;
-mod day4;
+mod solutions;
+
+use solutions::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, clap::ValueEnum)]
 enum Part {
