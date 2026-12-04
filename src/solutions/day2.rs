@@ -37,13 +37,9 @@ fn distance(from: Waypoint, to: Waypoint) -> usize {
 }
 
 fn distance_traveled(waypoints: &[Waypoint]) -> usize {
-    let mut pos = RED;
-    let mut distance_traveled = 0;
-    for waypoint in waypoints {
-        distance_traveled += distance(pos, *waypoint);
-        pos = *waypoint;
-    }
-    distance_traveled
+    waypoints
+        .iter()
+        .fold(0, |pos, waypoint| pos + distance(pos, *waypoint))
 }
 
 // max distance order: r -> v -> b -> g -> y -> o

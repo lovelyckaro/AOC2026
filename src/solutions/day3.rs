@@ -1,8 +1,9 @@
+use num_complex::Complex;
 use std::collections::HashSet;
 
 use crate::SolutionError;
 
-type Point = (isize, isize);
+type Point = Complex<isize>;
 
 pub(crate) fn part1(input: &str) -> Result<String, SolutionError> {
     let points = parse_input(input);
@@ -24,8 +25,8 @@ fn count_squares(points: &HashSet<Point>) -> usize {
             if !valid_corners(corner1, corner2) {
                 continue;
             }
-            let corner3 = (corner1.0, corner2.1);
-            let corner4 = (corner2.0, corner1.1);
+            let corner3 = Complex::new(corner1.re, corner2.im);
+            let corner4 = Complex::new(corner2.re, corner1.im);
             if points.contains(&corner3) && points.contains(&corner4) {
                 count += 1;
             }
@@ -35,8 +36,8 @@ fn count_squares(points: &HashSet<Point>) -> usize {
 }
 
 fn valid_corners(corner1: &Point, corner2: &Point) -> bool {
-    let col_length = (corner1.0 - corner2.0).abs();
-    let row_length = (corner1.1 - corner2.1).abs();
+    let col_length = (corner2.re - corner1.re).abs();
+    let row_length = (corner2.im - corner1.im).abs();
     let like_sides = col_length == row_length;
     let not_same = corner1 != corner2;
     like_sides && not_same
@@ -47,13 +48,13 @@ fn count_squares_2(points: &HashSet<Point>) -> usize {
     // corner 1 is top left corner, corner 2 is next corner clockwise
     for corner1 in points {
         for corner2 in points {
-            if corner2.0 < corner1.0 || corner2.1 <= corner1.1 || corner2 == corner1 {
+            if corner2.re < corner1.re || corner2.im <= corner1.im || corner2 == corner1 {
                 continue;
             }
-            let col_diff = corner2.0 - corner1.0;
-            let row_diff = corner2.1 - corner1.1;
-            let corner3 = (corner1.0 + row_diff, corner1.1 - col_diff);
-            let corner4 = (corner3.0 + col_diff, corner3.1 + row_diff);
+            let diff = corner2 - corner1;
+            let diff_rotated = diff * Complex::i();
+            let corner3 = corner1 + diff_rotated;
+            let corner4 = corner2 + diff_rotated;
             if points.contains(&corner3) && points.contains(&corner4) {
                 squares += 1;
             }
@@ -71,7 +72,7 @@ fn parse_input(input: &str) -> HashSet<Point> {
                 .chars()
                 .enumerate()
                 .filter(|(_, char)| *char == '#')
-                .map(move |(col, _)| (col as isize, row as isize))
+                .map(move |(col, _)| Complex::new(col as isize, row as isize))
         })
         .collect()
 }
