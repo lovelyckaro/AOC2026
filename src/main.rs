@@ -4,6 +4,7 @@ use std::{collections::HashMap, error::Error, fmt::Display, fs, io};
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, clap::ValueEnum)]
 enum Part {
@@ -69,6 +70,8 @@ fn get_solutions() -> SolutionRegistry {
         (("day2", Part::Two), day2::part2 as Solution),
         (("day3", Part::One), day3::part1 as Solution),
         (("day3", Part::Two), day3::part2 as Solution),
+        (("day4", Part::One), day4::part1 as Solution),
+        (("day4", Part::Two), day4::part2 as Solution),
     ])
 }
 
