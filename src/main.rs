@@ -71,6 +71,8 @@ fn get_solutions() -> SolutionRegistry {
         (("day3", Part::Two), day3::part2 as Solution),
         (("day4", Part::One), day4::part1 as Solution),
         (("day4", Part::Two), day4::part2 as Solution),
+        (("day5", Part::One), day5::part1 as Solution),
+        (("day5", Part::Two), day5::part2 as Solution),
     ])
 }
 
