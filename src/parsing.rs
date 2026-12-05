@@ -2,7 +2,7 @@
 
 // re-export winnow's Parser trait as `WinnowParser` to avoid name conflicts with our own `Parser` trait
 pub(crate) use winnow::Parser as WinnowParser;
-use winnow::{ascii::digit1, error::ContextError, token::take_while, combinator::terminated};
+use winnow::{ascii::digit1, combinator::terminated, error::ContextError, token::take_while};
 
 use crate::SolutionError;
 

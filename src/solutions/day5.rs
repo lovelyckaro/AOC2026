@@ -71,7 +71,9 @@ fn button<'i>() -> impl Parser<'i, Button> {
 }
 
 fn parse_input(input: &str) -> Result<HashSet<Button>, SolutionError> {
-    separated(1.., button(), " ").trailing_eol().parse_res(input)
+    separated(1.., button(), " ")
+        .trailing_eol()
+        .parse_res(input)
 }
 
 fn explore(init: usize, max_steps: usize, buttons: HashSet<Button>) -> HashSet<usize> {
@@ -105,11 +107,19 @@ fn eval(val: usize, button: &Button) -> usize {
 }
 
 fn replace(val: usize, digit: usize, replacement: usize) -> usize {
-    let digit = char::from_digit(digit as u32, 10).unwrap();
-    let replacement = char::from_digit(replacement as u32, 10).unwrap();
-    let val_str = val.to_string();
-    val_str
-        .replace(digit, &replacement.to_string())
-        .parse()
-        .unwrap_or(0)
+    let mut acc = val;
+    let mut result = 0;
+    let mut multiplier = 1;
+    while acc > 0 {
+        let current_digit = acc % 10;
+        let new_digit = if current_digit == digit {
+            replacement
+        } else {
+            current_digit
+        };
+        result += new_digit * multiplier;
+        acc /= 10;
+        multiplier *= 10;
+    }
+    result
 }
