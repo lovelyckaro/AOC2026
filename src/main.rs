@@ -2,6 +2,7 @@ use clap::Parser;
 use std::{collections::HashMap, error::Error, fmt::Display, fs, io};
 
 mod parsing;
+mod santalib;
 mod solutions;
 
 use solutions::*;

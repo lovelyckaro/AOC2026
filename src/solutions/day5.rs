@@ -6,6 +6,7 @@ use winnow::{
 };
 
 use crate::SolutionError;
+use crate::santalib::Digits;
 
 pub(crate) fn part1(input: &str) -> Result<String, SolutionError> {
     let buttons = parse_input(input)?;
@@ -107,19 +108,14 @@ fn eval(val: usize, button: &Button) -> usize {
 }
 
 fn replace(val: usize, digit: usize, replacement: usize) -> usize {
-    let mut acc = val;
-    let mut result = 0;
-    let mut multiplier = 1;
-    while acc > 0 {
-        let current_digit = acc % 10;
-        let new_digit = if current_digit == digit {
-            replacement
-        } else {
-            current_digit
-        };
-        result += new_digit * multiplier;
-        acc /= 10;
-        multiplier *= 10;
-    }
-    result
+    val.digits()
+        .fold((0, 1), |(acc, mul), curr_digit| {
+            let new_digit = if curr_digit == digit {
+                replacement
+            } else {
+                curr_digit
+            };
+            (acc + new_digit * mul, mul * 10)
+        })
+        .0
 }
