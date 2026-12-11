@@ -2,7 +2,12 @@
 
 // re-export winnow's Parser trait as `WinnowParser` to avoid name conflicts with our own `Parser` trait
 pub(crate) use winnow::Parser as WinnowParser;
-use winnow::{ascii::digit1, combinator::terminated, error::ContextError, token::take_while};
+use winnow::{
+    ascii::digit1,
+    combinator::{opt, terminated},
+    error::ContextError,
+    token::take_while,
+};
 
 use crate::SolutionError;
 
@@ -29,4 +34,12 @@ impl<'i, O, T> Parser<'i, O> for T where T: WinnowParser<&'i str, O, ContextErro
 /// A parser that produces a `usize` from a string of ascii decimal digits.
 pub(crate) fn decimal<'i>() -> impl Parser<'i, usize> {
     digit1.parse_to()
+}
+
+/// A parser that produces a i32 from a signed string of ascii decimal digits.
+pub(crate) fn signed_decimal(inp: &mut &str) -> Result<i64, ContextError> {
+    let mut negative = opt("-").map(|opt| opt.map(|_| -1).unwrap_or(1));
+    let sign = negative.parse_next(inp)?;
+    let num: i64 = digit1.parse_to().parse_next(inp)?;
+    Ok(sign * num)
 }
